@@ -34,3 +34,36 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+# Celeva Current Project Notes
+
+This root documentation set describes how the Celeva project is currently set up and how the app flows today.
+
+It is based on the present codebase, not only the product vision.
+
+## Files
+
+- [SETUP.md](SETUP.md) - local stack, commands, environment variables, and runtime notes.
+- [STRUCTURE.md](STRUCTURE.md) - folder structure, rendering approach, routes, state, and shared utilities.
+- [SECURITY.md](SECURITY.md) - auth flow, session handling, role protection, and security standards.
+- [API.md](API.md) - current route handlers and their responsibilities.
+- [DATABASE.md](DATABASE.md) - current Mongoose models and relationships.
+- [USER-FLOWS.md](USER-FLOWS.md) - homepage, explore, talent profile, booking, pricing, and admin flows.
+
+## Current Snapshot
+
+Celeva is a Next.js App Router project using Next 16.2.6, React 19.2.4, TypeScript, Tailwind CSS 4, Mongoose, NextAuth, Zustand, Zod, and Lucide icons.
+
+The app currently supports:
+
+- Public homepage and pricing page.
+- Protected explore and talent detail pages for signed-in users.
+- Protected admin dashboard pages for admin users.
+- Email/password registration and login through a custom session cookie.
+- Google sign-in through NextAuth.
+- Talent browsing, filtering, and dynamic talent profiles.
+- Booking request creation from a talent profile modal.
+- Subscription plan APIs backed by MongoDB.
+
+Important Next 16 note: this project uses `src/proxy.ts`. In Next 16, the old `middleware` convention is deprecated and renamed to `proxy`.
