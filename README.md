@@ -1,69 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Celeva
 
-## Getting Started
+A talent discovery and booking platform built with **Next.js, React, TypeScript, Tailwind CSS, and MongoDB**.
 
-First, run the development server:
+Celeva brings talent discovery, profile browsing, booking requests, and subscription management into one application.
+
+## What it does
+
+- Browse and search talent profiles.
+- View individual talent pages and service information.
+- Create booking requests from talent profiles.
+- Register and sign in with email/password or Google.
+- Manage subscription plans.
+- Provide protected administration pages for managing talent records.
+
+> This README describes the current codebase. Some product areas may still be under active development.
+
+## Tech stack
+
+| Area | Technologies |
+| --- | --- |
+| Framework | Next.js 16, React 19 |
+| Language | TypeScript |
+| Styling | Tailwind CSS 4 |
+| Database | MongoDB, Mongoose |
+| Authentication | NextAuth, custom session cookies |
+| State management | Zustand |
+| Validation | Zod |
+
+## Getting started
+
+### Prerequisites
+
+- Node.js compatible with the project dependencies
+- npm
+- A MongoDB database
+
+### Installation
+
+```bash
+git clone https://github.com/shamilEllikkal/celeva.git
+cd celeva
+npm install
+```
+
+Create a local environment file using the variables required by the application. Keep credentials and API keys out of version control.
+
+### Run locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Useful scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run dev      # Start the development server
+npm run build    # Create a production build
+npm run start    # Run the production server
+npm run lint     # Run ESLint
+```
 
-## Learn More
+## Project documentation
 
-To learn more about Next.js, take a look at the following resources:
+The repository includes additional technical documentation:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- [Setup and environment](SETUP.md)
+- [Application structure](STRUCTURE.md)
+- [Authentication and security](SECURITY.md)
+- [API architecture](API.md)
+- [Database design](DATABASE.md)
+- [User flows](USER-FLOWS.md)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project structure
 
-## Deploy on Vercel
+The application uses the Next.js App Router. API route handlers live under `src/app/api`, shared utilities under `src/lib`, and Mongoose models under `src/models`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Status
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Celeva is an evolving project. Features and implementation details may change as development continues.
 
+---
 
-# Celeva Current Project Notes
-
-This root documentation set describes how the Celeva project is currently set up and how the app flows today.
-
-It is based on the present codebase, not only the product vision.
-
-## Files
-
-- [SETUP.md](SETUP.md) - local stack, commands, environment variables, and runtime notes.
-- [STRUCTURE.md](STRUCTURE.md) - folder structure, rendering approach, routes, state, and shared utilities.
-- [SECURITY.md](SECURITY.md) - auth flow, session handling, role protection, and security standards.
-- [API.md](API.md) - current route handlers and their responsibilities.
-- [DATABASE.md](DATABASE.md) - current Mongoose models and relationships.
-- [USER-FLOWS.md](USER-FLOWS.md) - homepage, explore, talent profile, booking, pricing, and admin flows.
-
-## Current Snapshot
-
-Celeva is a Next.js App Router project using Next 16.2.6, React 19.2.4, TypeScript, Tailwind CSS 4, Mongoose, NextAuth, Zustand, Zod, and Lucide icons.
-
-The app currently supports:
-
-- Public homepage and pricing page.
-- Protected explore and talent detail pages for signed-in users.
-- Protected admin dashboard pages for admin users.
-- Email/password registration and login through a custom session cookie.
-- Google sign-in through NextAuth.
-- Talent browsing, filtering, and dynamic talent profiles.
-- Booking request creation from a talent profile modal.
-- Subscription plan APIs backed by MongoDB.
-
-Important Next 16 note: this project uses `src/proxy.ts`. In Next 16, the old `middleware` convention is deprecated and renamed to `proxy`.
+Built by [Shamil E](https://github.com/ShamilEllikkal).
